@@ -2,7 +2,7 @@
 
 # Resumidor de Textos com IA
 
-[![Testes](https://github.com/NullVulp/text-summarizer/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/text-summarizer/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/text-summarizer/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/text-summarizer/actions/workflows/testes.yml)
 
 Cole um texto ou abra um arquivo **.txt, .md ou .pdf**, escolha o formato (**curto**, **tópicos** ou **executivo**) e receba o resumo sendo escrito em tempo real. Textos longos demais para uma chamada só são **divididos em partes**: cada parte é lida separadamente e depois tudo é juntado. Funciona com a API da **Anthropic**, com **qualquer API compatível com a da OpenAI** ou com modelos locais pelo **Ollama**. A interface é JavaScript puro com Vite; o servidor é Node.js com SQLite, sem SDK de IA.
 

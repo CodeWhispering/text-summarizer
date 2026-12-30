@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "engines": {
     "node": ">=22.13"
