@@ -1,0 +1,31 @@
+{
+  "name": "text-summarizer",
+  "version": "1.0.0",
+  "description": "Resumidor de textos com IA: cola o texto ou abre .txt, .md ou .pdf (lido no navegador), escolhe curto, tópicos ou executivo, e textos longos são divididos em partes e resumidos por etapas, com progresso e resposta em tempo real. Histórico em SQLite.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "demo": "node scripts/demo.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "author": "NullVulp",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource/public-sans": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "jsdom": "^31.2.0",
+    "pdf-lib": "^1.17.1",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

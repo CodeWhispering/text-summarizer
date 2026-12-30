@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="description" content="Resumidor de textos com IA: curto, em tópicos ou executivo, inclusive para textos longos e PDFs." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Resumidor</title>
+  </head>
+  <body data-state="carregando">
+    <form class="keybar" id="keybar" hidden>
+      <label>Chave de acesso <input type="password" id="key" autocomplete="current-password" required /></label>
+      <button class="btn">Entrar</button>
+      <span id="key-msg"></span>
+    </form>
+    <p class="demo" id="demo" hidden>Modo demonstração: os resumos vêm de um servidor de teste local, não de uma IA.</p>
+    <header class="top">
+      <p class="brand">Resumidor</p>
+      <p class="ai" id="ai"></p>
+      <button type="button" class="btn btn--ghost btn--sm" id="open-history" aria-expanded="false" aria-controls="history">Histórico</button>
+    </header>
+
+    <main class="page">
+      <form class="input" id="form" novalidate>
+        <div class="input__head">
+          <h1>Texto</h1>
+          <label class="btn btn--ghost btn--sm file-btn">Abrir .txt, .md ou .pdf<input type="file" id="file" accept=".txt,.md,.markdown,.pdf,text/plain,text/markdown,application/pdf" class="sr-only" /></label>
+          <button type="button" class="btn btn--ghost btn--sm" id="example">Exemplo</button>
+        </div>
+        <label class="sr-only" for="texto">Texto para resumir</label>
+        <textarea id="texto" name="texto" placeholder="Cole aqui o texto (ou arraste um arquivo para cá)…" spellcheck="false"></textarea>
+        <p class="stats" id="stats" aria-live="polite"></p>
+        <input type="hidden" name="titulo" />
+        <fieldset class="modes">
+          <legend>Formato</legend>
+          <label><input type="radio" name="modo" value="curto" />Curto <small>um parágrafo</small></label>
+          <label><input type="radio" name="modo" value="topicos" checked />Tópicos <small>5 a 10 itens</small></label>
+          <label><input type="radio" name="modo" value="executivo" />Executivo <small>com seções</small></label>
+        </fieldset>
+        <div class="opts">
+          <label>Idioma do resumo
+            <select name="idioma"><option value="pt">Português</option><option value="en">Inglês</option><option value="es">Espanhol</option></select>
+          </label>
+          <label class="grow">Foco (opcional) <input name="foco" maxlength="200" placeholder="ex.: prazos e responsabilidades" /></label>
+        </div>
+        <div class="actions">
+          <button class="btn" id="go">Resumir</button>
+          <button type="button" class="btn btn--stop" id="stop" hidden>Parar</button>
+        </div>
+      </form>
+
+      <section class="output" aria-labelledby="out-title">
+        <div class="output__head">
+          <h2 id="out-title">Resumo</h2>
+          <div class="output__acts" id="out-acts" hidden>
+            <button type="button" class="btn btn--ghost btn--sm" id="copy">Copiar</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="download">Baixar .md</button>
+          </div>
+        </div>
+        <ol class="steps" id="steps" hidden aria-live="polite"></ol>
+        <article class="result" id="result" aria-live="polite">
+          <p class="placeholder">O resumo aparece aqui, sendo escrito em tempo real. Textos longos são divididos em partes: cada uma é lida separadamente e depois tudo é juntado.</p>
+        </article>
+        <dl class="numbers" id="numbers" hidden></dl>
+      </section>
+    </main>
+
+    <aside class="history" id="history" hidden aria-labelledby="history-title">
+      <div class="history__head">
+        <h2 id="history-title">Histórico</h2>
+        <button type="button" class="icon" id="history-close" aria-label="Fechar o histórico">×</button>
+      </div>
+      <p class="muted small">Guarda os resumos, não os textos originais (só o começo, para reconhecer).</p>
+      <ul class="hist" id="hist"></ul>
+    </aside>
+    <p class="toast" id="toast" role="status" hidden></p>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
